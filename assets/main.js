@@ -21,3 +21,13 @@ const pieceInput = document.getElementById('artwork-title');
 if (pieceInput && piece) {
   pieceInput.value = piece;
 }
+
+// Preview builds (GitHub Pages) have no form backend: show the thank-you page
+// without posting. On Netlify this block never runs and the form posts normally.
+const enquiryForm = document.querySelector('form[name="enquiry"]');
+if (enquiryForm && location.hostname.endsWith('github.io')) {
+  enquiryForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.location.href = 'thank-you.html';
+  });
+}
